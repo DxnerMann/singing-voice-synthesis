@@ -1,0 +1,29 @@
+{
+  "title": "Hot Cross Buns",
+  "bpm": 100,
+  "voice": "en-US-GuyNeural",
+  "octave": "auto",
+  "source": "Public domain. Traditional English nursery rhyme and melody.",
+  "notes": [
+    {"syllable": "Hot", "word": "Hot", "note": "E4", "length": 0.25},
+    {"syllable": "cross", "word": "cross", "note": "D4", "length": 0.25},
+    {"syllable": "buns", "word": "buns", "note": "C4", "length": 0.5},
+
+    {"syllable": "Hot", "word": "Hot", "note": "E4", "length": 0.25},
+    {"syllable": "cross", "word": "cross", "note": "D4", "length": 0.25},
+    {"syllable": "buns", "word": "buns", "note": "C4", "length": 0.5},
+
+    {"syllable": "One", "word": "One", "note": "C4", "length": 0.125},
+    {"syllable": "a", "word": "a", "note": "C4", "length": 0.125},
+    {"syllable": "pen", "word": "penny", "note": "C4", "length": 0.125},
+    {"syllable": "ny", "word": "penny", "note": "C4", "length": 0.125},
+    {"syllable": "two", "word": "two", "note": "D4", "length": 0.125},
+    {"syllable": "a", "word": "a", "note": "D4", "length": 0.125},
+    {"syllable": "pen", "word": "penny", "note": "D4", "length": 0.125},
+    {"syllable": "ny", "word": "penny", "note": "D4", "length": 0.125},
+
+    {"syllable": "Hot", "word": "Hot", "note": "E4", "length": 0.25},
+    {"syllable": "cross", "word": "cross", "note": "D4", "length": 0.25},
+    {"syllable": "buns", "word": "buns", "note": "C4", "length": 0.5}
+  ]
+}

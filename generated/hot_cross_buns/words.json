@@ -1,0 +1,83 @@
+{
+  "voice": "en-US-GuyNeural",
+  "audio": "generated/hot_cross_buns/speech.wav",
+  "sample_rate": 24000,
+  "duration": 8.688,
+  "words": [
+    {
+      "text": "Hot",
+      "start": 0.1,
+      "end": 0.35
+    },
+    {
+      "text": "cross",
+      "start": 0.375,
+      "end": 0.7
+    },
+    {
+      "text": "buns",
+      "start": 0.725,
+      "end": 1.275
+    },
+    {
+      "text": "Hot",
+      "start": 2.1375,
+      "end": 2.3875
+    },
+    {
+      "text": "cross",
+      "start": 2.4125,
+      "end": 2.7375
+    },
+    {
+      "text": "buns",
+      "start": 2.7625,
+      "end": 3.3125
+    },
+    {
+      "text": "One",
+      "start": 4.175,
+      "end": 4.4
+    },
+    {
+      "text": "a",
+      "start": 4.425,
+      "end": 4.4875
+    },
+    {
+      "text": "penny",
+      "start": 4.5125,
+      "end": 4.8875
+    },
+    {
+      "text": "two",
+      "start": 5.0625,
+      "end": 5.225
+    },
+    {
+      "text": "a",
+      "start": 5.2375,
+      "end": 5.3
+    },
+    {
+      "text": "penny",
+      "start": 5.325,
+      "end": 5.75
+    },
+    {
+      "text": "Hot",
+      "start": 6.6375,
+      "end": 6.8875
+    },
+    {
+      "text": "cross",
+      "start": 6.9125,
+      "end": 7.2375
+    },
+    {
+      "text": "buns",
+      "start": 7.2625,
+      "end": 7.8125
+    }
+  ]
+}

@@ -101,7 +101,7 @@ songs/<name>/
 
 A score entry has `syllable`, `word`, `note`, and `length`. Length `0.25` is a quarter note and `0.5` is a half note. Every syllable of one word must use the same note. `voice` is an Edge TTS voice name. `octave` is `"auto"` or a semitone offset such as `-12`.
 
-The included song is `twinkle_twinkle`, the first two lines of Twinkle, Twinkle, Little Star. The lyrics (Jane Taylor, 1806) and the traditional melody are public domain.
+Two songs are included, both public domain. `twinkle_twinkle` is the first two lines of Twinkle, Twinkle, Little Star (lyrics by Jane Taylor, 1806). `hot_cross_buns` is the traditional English nursery rhyme.
 
 ### `hardware/`
 

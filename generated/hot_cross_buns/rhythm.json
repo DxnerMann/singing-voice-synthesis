@@ -1,0 +1,130 @@
+{
+  "song": "hot_cross_buns",
+  "audio": "generated/hot_cross_buns/rhythm.wav",
+  "source_audio": "generated/hot_cross_buns/speech.wav",
+  "sample_rate": 24000,
+  "bpm": 100,
+  "pitch": "spoken",
+  "words": [
+    {
+      "text": "Hot",
+      "note": "E4",
+      "target_hz": null,
+      "start": 0.0,
+      "end": 0.6,
+      "samples": 14400
+    },
+    {
+      "text": "cross",
+      "note": "D4",
+      "target_hz": null,
+      "start": 0.6,
+      "end": 1.2,
+      "samples": 14400
+    },
+    {
+      "text": "buns",
+      "note": "C4",
+      "target_hz": null,
+      "start": 1.2,
+      "end": 2.4,
+      "samples": 28800
+    },
+    {
+      "text": "Hot",
+      "note": "E4",
+      "target_hz": null,
+      "start": 2.4,
+      "end": 3.0,
+      "samples": 14400
+    },
+    {
+      "text": "cross",
+      "note": "D4",
+      "target_hz": null,
+      "start": 3.0,
+      "end": 3.6,
+      "samples": 14400
+    },
+    {
+      "text": "buns",
+      "note": "C4",
+      "target_hz": null,
+      "start": 3.6,
+      "end": 4.8,
+      "samples": 28800
+    },
+    {
+      "text": "One",
+      "note": "C4",
+      "target_hz": null,
+      "start": 4.8,
+      "end": 5.1,
+      "samples": 7200
+    },
+    {
+      "text": "a",
+      "note": "C4",
+      "target_hz": null,
+      "start": 5.1,
+      "end": 5.4,
+      "samples": 7200
+    },
+    {
+      "text": "penny",
+      "note": "C4",
+      "target_hz": null,
+      "start": 5.4,
+      "end": 6.0,
+      "samples": 14400
+    },
+    {
+      "text": "two",
+      "note": "D4",
+      "target_hz": null,
+      "start": 6.0,
+      "end": 6.3,
+      "samples": 7200
+    },
+    {
+      "text": "a",
+      "note": "D4",
+      "target_hz": null,
+      "start": 6.3,
+      "end": 6.6,
+      "samples": 7200
+    },
+    {
+      "text": "penny",
+      "note": "D4",
+      "target_hz": null,
+      "start": 6.6,
+      "end": 7.2,
+      "samples": 14400
+    },
+    {
+      "text": "Hot",
+      "note": "E4",
+      "target_hz": null,
+      "start": 7.2,
+      "end": 7.8,
+      "samples": 14400
+    },
+    {
+      "text": "cross",
+      "note": "D4",
+      "target_hz": null,
+      "start": 7.8,
+      "end": 8.4,
+      "samples": 14400
+    },
+    {
+      "text": "buns",
+      "note": "C4",
+      "target_hz": null,
+      "start": 8.4,
+      "end": 9.6,
+      "samples": 28800
+    }
+  ]
+}

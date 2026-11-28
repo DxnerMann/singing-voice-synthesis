@@ -1,0 +1,160 @@
+{
+  "song": "hot_cross_buns",
+  "audio": "generated/hot_cross_buns/sung.wav",
+  "source_audio": "generated/hot_cross_buns/speech.wav",
+  "sample_rate": 24000,
+  "spoken_hz": 156.73,
+  "octave_semitones": -12,
+  "words": [
+    {
+      "text": "Hot",
+      "note": "E4",
+      "target_hz": 164.81,
+      "start": 0.0,
+      "end": 0.6,
+      "samples": 14400,
+      "measured_hz": 164.68,
+      "error_semitones": -0.014
+    },
+    {
+      "text": "cross",
+      "note": "D4",
+      "target_hz": 146.83,
+      "start": 0.6,
+      "end": 1.2,
+      "samples": 14400,
+      "measured_hz": 146.77,
+      "error_semitones": -0.007
+    },
+    {
+      "text": "buns",
+      "note": "C4",
+      "target_hz": 130.81,
+      "start": 1.2,
+      "end": 2.4,
+      "samples": 28800,
+      "measured_hz": 130.56,
+      "error_semitones": -0.034
+    },
+    {
+      "text": "Hot",
+      "note": "E4",
+      "target_hz": 164.81,
+      "start": 2.4,
+      "end": 3.0,
+      "samples": 14400,
+      "measured_hz": 164.61,
+      "error_semitones": -0.021
+    },
+    {
+      "text": "cross",
+      "note": "D4",
+      "target_hz": 146.83,
+      "start": 3.0,
+      "end": 3.6,
+      "samples": 14400,
+      "measured_hz": 147.13,
+      "error_semitones": 0.035
+    },
+    {
+      "text": "buns",
+      "note": "C4",
+      "target_hz": 130.81,
+      "start": 3.6,
+      "end": 4.8,
+      "samples": 28800,
+      "measured_hz": 130.3,
+      "error_semitones": -0.067
+    },
+    {
+      "text": "One",
+      "note": "C4",
+      "target_hz": 130.81,
+      "start": 4.8,
+      "end": 5.1,
+      "samples": 7200,
+      "measured_hz": 131.37,
+      "error_semitones": 0.074
+    },
+    {
+      "text": "a",
+      "note": "C4",
+      "target_hz": 130.81,
+      "start": 5.1,
+      "end": 5.4,
+      "samples": 7200,
+      "measured_hz": 130.95,
+      "error_semitones": 0.019
+    },
+    {
+      "text": "penny",
+      "note": "C4",
+      "target_hz": 130.81,
+      "start": 5.4,
+      "end": 6.0,
+      "samples": 14400,
+      "measured_hz": 130.67,
+      "error_semitones": -0.019
+    },
+    {
+      "text": "two",
+      "note": "D4",
+      "target_hz": 146.83,
+      "start": 6.0,
+      "end": 6.3,
+      "samples": 7200,
+      "measured_hz": 68.64,
+      "error_semitones": -13.165
+    },
+    {
+      "text": "a",
+      "note": "D4",
+      "target_hz": 146.83,
+      "start": 6.3,
+      "end": 6.6,
+      "samples": 7200,
+      "measured_hz": 147.05,
+      "error_semitones": 0.026
+    },
+    {
+      "text": "penny",
+      "note": "D4",
+      "target_hz": 146.83,
+      "start": 6.6,
+      "end": 7.2,
+      "samples": 14400,
+      "measured_hz": 146.48,
+      "error_semitones": -0.041
+    },
+    {
+      "text": "Hot",
+      "note": "E4",
+      "target_hz": 164.81,
+      "start": 7.2,
+      "end": 7.8,
+      "samples": 14400,
+      "measured_hz": 164.63,
+      "error_semitones": -0.019
+    },
+    {
+      "text": "cross",
+      "note": "D4",
+      "target_hz": 146.83,
+      "start": 7.8,
+      "end": 8.4,
+      "samples": 14400,
+      "measured_hz": 147.04,
+      "error_semitones": 0.025
+    },
+    {
+      "text": "buns",
+      "note": "C4",
+      "target_hz": 130.81,
+      "start": 8.4,
+      "end": 9.6,
+      "samples": 28800,
+      "measured_hz": 130.49,
+      "error_semitones": -0.042
+    }
+  ]
+}
