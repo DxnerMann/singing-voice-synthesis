@@ -51,8 +51,5 @@ Thumbs.db
 # Python logs
 *.log
 
-# Songs (Copyright)
-songs
-
-# Word timings can repeat lyrics from a local song file.
+# Generated speech timings. The score itself lives in songs/.
 generated/*.words.json

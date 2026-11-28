@@ -1,13 +1,14 @@
 """
 Synthesize speech and save one timing entry per word.
 
-This is separate from tts_with_online_service.py. That script only stores
-audio. This one asks the Edge TTS service for WordBoundary events and writes
-them next to the song data.
+Pass the song folder. Lyrics and voice come from songs/<name>/. Audio and
+word timings are written to generated/<name>/.
+
+    python experiments/02_text_to_speech/tts_with_word_boundaries.py --song twinkle_twinkle
 
 Offsets from the service are in 100-nanosecond ticks. Divide by 10_000_000
-to get seconds. The word list is the segmentation used by the word-level
-pitch-shift experiment. It is not a phoneme alignment.
+to get seconds. The rhythm and pitch phases use this word list. It is not a
+phoneme alignment.
 """
 
 import argparse
@@ -27,15 +28,8 @@ import soundfile as sf
 from edge_tts.exceptions import EdgeTTSException
 
 from helpers.save_soundfile import save_soundfile
+from helpers.song import DEFAULT_VOICE, load_song, output_directory
 
-SONG_DIR = PROJECT_ROOT / "songs" / "boulevard_of_broken_dreams"
-DEFAULT_LYRICS_FILE = SONG_DIR / "lyrics.txt"
-DEFAULT_WORDS_FILE = SONG_DIR / "words.json"
-DEFAULT_VOICE = "en-US-GuyNeural"
-DEFAULT_NAME = "02_01_online_tts_words"
-DEFAULT_TEXT = (
-    "Hello. This is a spoken test sentence for the singing voice synthesis experiments."
-)
 TICKS_PER_SECOND = 10_000_000
 
 
@@ -43,23 +37,21 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Online TTS that also stores word start and end times."
     )
-    source = parser.add_mutually_exclusive_group()
-    source.add_argument("--text", help="Text to synthesize.")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument(
+        "--song",
+        help="Folder name under songs/. Lyrics and voice are read from that folder.",
+    )
+    source.add_argument("--text", help="Text to synthesize, instead of a song folder.")
     source.add_argument(
         "--text-file",
         type=Path,
-        help="UTF-8 text file to synthesize. Copyrighted lyrics must stay local.",
-    )
-    parser.add_argument("--voice", default=DEFAULT_VOICE, help="Edge TTS voice name.")
-    parser.add_argument(
-        "--name",
-        default=DEFAULT_NAME,
-        help="Audio file name without a directory. Saved under generated/.",
+        help="UTF-8 text file to synthesize, instead of a song folder.",
     )
     parser.add_argument(
-        "--words-out",
-        type=Path,
-        help="Where to write the word timings. Defaults to the song folder.",
+        "--voice",
+        default=None,
+        help="Edge TTS voice name. Overrides the voice in the score.",
     )
     parser.add_argument(
         "--no-play",
@@ -69,18 +61,20 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def resolve_text(args: argparse.Namespace) -> tuple[str, str, bool]:
+def resolve_text(args: argparse.Namespace) -> tuple[str, str, str, Path | None]:
+    """Return text, source label, voice, and the song output directory."""
+    if args.song is not None:
+        song = load_song(args.song)
+        voice = args.voice or song["voice"]
+        return song["lyrics"], str(song["lyrics_path"]), voice, output_directory(song["name"])
     if args.text is not None:
         text = args.text.strip()
-        return text, "command line", False
-    if args.text_file is not None:
-        return _read_text_file(args.text_file), str(args.text_file), False
-    if DEFAULT_LYRICS_FILE.is_file():
-        return _read_text_file(DEFAULT_LYRICS_FILE), str(DEFAULT_LYRICS_FILE), True
-
-    print(f"No local lyrics file found at {DEFAULT_LYRICS_FILE.relative_to(PROJECT_ROOT)}.")
-    print("Using a short original test sentence.")
-    return DEFAULT_TEXT, "built-in test sentence", False
+    else:
+        text = _read_text_file(args.text_file)
+    if not text:
+        raise ValueError("Text must not be empty.")
+    source = "command line" if args.text is not None else str(args.text_file)
+    return text, source, args.voice or DEFAULT_VOICE, None
 
 
 def _read_text_file(path: Path) -> str:
@@ -90,14 +84,6 @@ def _read_text_file(path: Path) -> str:
     if not text:
         raise ValueError(f"Text file is empty: {path}")
     return text
-
-
-def words_output_path(args: argparse.Namespace, using_song_lyrics: bool) -> Path:
-    if args.words_out is not None:
-        return args.words_out
-    if using_song_lyrics:
-        return DEFAULT_WORDS_FILE
-    return PROJECT_ROOT / "generated" / f"{args.name}.words.json"
 
 
 async def _collect(text: str, voice: str) -> tuple[bytes, list[dict]]:
@@ -155,18 +141,19 @@ def save_words(path: Path, voice: str, audio_path: Path, words: list[dict], dura
 
 def main() -> None:
     args = parse_args()
-    text, source, using_song_lyrics = resolve_text(args)
+    text, source, voice, output_dir = resolve_text(args)
     print(f"Text source: {source}")
-    print(f"Voice: {args.voice}")
+    print(f"Voice: {voice}")
 
-    mp3_bytes, words = synthesize(text, args.voice)
-    save_soundfile(mp3_bytes, args.name, audio_format="mp3")
-    wav_path = save_soundfile(mp3_bytes, args.name, audio_format="wav")
+    mp3_bytes, words = synthesize(text, voice)
+    save_soundfile(mp3_bytes, "speech", audio_format="mp3", directory=output_dir)
+    wav_path = save_soundfile(mp3_bytes, "speech", audio_format="wav", directory=output_dir)
 
     info = sf.info(str(wav_path))
     print(f"Sample rate: {info.samplerate} Hz")
     print(f"Duration: {info.duration:.2f} s")
-    save_words(words_output_path(args, using_song_lyrics), args.voice, wav_path, words, info.duration, info.samplerate)
+    words_path = wav_path.with_name("words.json")
+    save_words(words_path, voice, wav_path, words, info.duration, info.samplerate)
 
     last_end = words[-1]["end"]
     if last_end > info.duration + 0.05:

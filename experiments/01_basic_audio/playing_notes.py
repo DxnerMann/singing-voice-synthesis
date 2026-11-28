@@ -1,53 +1,27 @@
-import re
+"""
+Play a song's melody as sine tones.
+
+Notes, lengths, and tempo come from songs/<name>/score.json.
+
+    python experiments/01_basic_audio/playing_notes.py --song twinkle_twinkle
+"""
+
+import argparse
+import sys
+from pathlib import Path
+
 import numpy as np
 import sounddevice as sd
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from helpers.melody import note_length_to_seconds, note_to_frequency
 from helpers.save_soundfile import save_soundfile
+from helpers.song import add_song_argument, load_song, output_directory
 
 SAMPLE_RATE = 44100
-
-def note_to_frequency(note_name):
-    """
-    Converts a musical note string (e.g., 'A4', 'C#5', 'Bb3')
-    to its frequency in Hz using the standard formula:
-    f = 440 * 2^(n / 12)
-    """
-    match = re.match(r"^([A-Ga-g][#b]?)(-?\d+)$", note_name.strip())
-    if not match:
-        raise ValueError(f"Invalid note format: '{note_name}'. Use format like 'A4', 'C#5', or 'Bb3'.")
-
-    note, octave = match.groups()
-    octave = int(octave)
-
-    # Semitone offsets from C
-    note_offsets = {
-        'C': 0, 'C#': 1, 'Db': 1,
-        'D': 2, 'D#': 3, 'Eb': 3,
-        'E': 4,
-        'F': 5, 'F#': 6, 'Gb': 6,
-        'G': 7, 'G#': 8, 'Ab': 8,
-        'A': 9, 'A#': 10, 'Bb': 10,
-        'B': 11
-    }
-
-    semitone_from_c = note_offsets[note.capitalize()]
-
-    # Calculate semitone distance from A4
-    semitones_from_c0 = octave * 12 + semitone_from_c
-    a4_semitones_from_c0 = 4 * 12 + 9
-    semitones_from_a4 = semitones_from_c0 - a4_semitones_from_c0
-
-    # Frequency formula
-    return 440.0 * (2.0 ** (semitones_from_a4 / 12.0))
-
-
-def note_length_to_seconds(note_length, bpm):
-    """
-    Converts a relative note length (1.0 = whole, 0.5 = half, 0.25 = quarter)
-    into seconds based on BPM (where 1 beat = 1 quarter note).
-    """
-    seconds_per_beat = 60.0 / bpm
-    seconds_per_whole_note = seconds_per_beat * 4.0
-    return note_length * seconds_per_whole_note
 
 
 def generate_note(note_name, duration_sec, sample_rate):
@@ -80,30 +54,29 @@ def generate_melody(sequence, bpm, sample_rate):
     return np.concatenate(audio_pieces)
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Play the score as sine tones.")
+    add_song_argument(parser)
+    parser.add_argument("--no-play", action="store_true")
+    return parser.parse_args()
+
+
 def main():
-    bpm = 150
-
-    melody_sequence = [
-        ("C4", 0.25), ("D4", 0.25), ("E4", 0.25), ("F4", 0.25),
-        ("G4", 0.5),  ("G4", 0.5),
-
-        ("A4", 0.25), ("A4", 0.25), ("A4", 0.25), ("A4", 0.25),
-        ("G4", 1.0),
-
-        ("A4", 0.25), ("A4", 0.25), ("A4", 0.25), ("A4", 0.25),
-        ("G4", 1.0),
-
-        ("F4", 0.25), ("F4", 0.25), ("F4", 0.25), ("F4", 0.25),
-        ("E4", 0.5),  ("E4", 0.5),
-
-        ("D4", 0.25), ("D4", 0.25), ("D4", 0.25), ("D4", 0.25),
-        ("C4", 1.0),
-    ]
+    args = parse_args()
+    song = load_song(args.song)
+    score = song["score"]
+    title = score.get("title", song["name"])
+    bpm = int(score["bpm"])
+    melody_sequence = [(item["note"], float(item["length"])) for item in score["notes"]]
+    print(f"{title}")
+    print(f"BPM: {bpm}")
 
     audio = generate_melody(melody_sequence, bpm, SAMPLE_RATE)
 
-    save_soundfile(audio, "01_01_alle_meine_entchen", SAMPLE_RATE)
+    save_soundfile(audio, "sine", SAMPLE_RATE, directory=output_directory(song["name"]))
 
+    if args.no_play:
+        return
     print("Playing melody...")
     sd.play(audio, SAMPLE_RATE)
     sd.wait()

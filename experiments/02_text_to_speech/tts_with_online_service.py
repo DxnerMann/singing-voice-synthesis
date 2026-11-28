@@ -1,18 +1,10 @@
 """Synthesize speech with Microsoft Edge's online TTS and store WAV plus MP3.
 
 The service returns MP3. The MP3 is kept as the original service output.
-A WAV copy is written for later pitch and timing experiments.
+A WAV copy is written beside it. This script does not store word timings.
+The singing pipeline uses tts_with_word_boundaries.py for that.
 
-Boulevard of Broken Dreams by Green Day is the planned musical test piece.
-Its lyrics are copyrighted and are not stored in this repository. Put a local
-lyrics file at songs/boulevard_of_broken_dreams/lyrics.txt, or pass --text-file.
-
-Run from the project root:
-
-    python experiments/02_text_to_speech/tts_with_online_service.py
-    python experiments/02_text_to_speech/tts_with_online_service.py --no-play
-    python experiments/02_text_to_speech/tts_with_online_service.py \\
-        --text-file songs/boulevard_of_broken_dreams/lyrics.txt
+    python experiments/02_text_to_speech/tts_with_online_service.py --song twinkle_twinkle
 """
 
 import argparse
@@ -31,31 +23,28 @@ import soundfile as sf
 from edge_tts.exceptions import EdgeTTSException
 
 from helpers.save_soundfile import save_soundfile
-
-DEFAULT_LYRICS_FILE = PROJECT_ROOT / "songs" / "boulevard_of_broken_dreams" / "lyrics.txt"
-DEFAULT_VOICE = "en-US-GuyNeural"
-DEFAULT_NAME = "02_00_online_tts"
-DEFAULT_TEXT = (
-    "Hello. This is a spoken test sentence for the singing voice synthesis experiments."
-)
+from helpers.song import DEFAULT_VOICE, load_song, output_directory
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Convert text to speech with the online Edge TTS service."
     )
-    source = parser.add_mutually_exclusive_group()
-    source.add_argument("--text", help="Text to synthesize.")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument(
+        "--song",
+        help="Folder name under songs/. Lyrics and voice are read from that folder.",
+    )
+    source.add_argument("--text", help="Text to synthesize, instead of a song folder.")
     source.add_argument(
         "--text-file",
         type=Path,
-        help="UTF-8 text file to synthesize. Copyrighted lyrics must stay local.",
+        help="UTF-8 text file to synthesize, instead of a song folder.",
     )
-    parser.add_argument("--voice", default=DEFAULT_VOICE, help="Edge TTS voice name.")
     parser.add_argument(
-        "--name",
-        default=DEFAULT_NAME,
-        help="File name without directory. Saved under generated/.",
+        "--voice",
+        default=None,
+        help="Edge TTS voice name. Overrides the voice in the score.",
     )
     parser.add_argument(
         "--no-play",
@@ -65,31 +54,21 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def resolve_text(args: argparse.Namespace) -> tuple[str, str]:
+def resolve_text(args: argparse.Namespace) -> tuple[str, str, str, Path | None]:
+    """Return text, source label, voice, and the song output directory."""
+    if args.song is not None:
+        song = load_song(args.song)
+        voice = args.voice or song["voice"]
+        return song["lyrics"], str(song["lyrics_path"]), voice, output_directory(song["name"])
     if args.text is not None:
         text = args.text.strip()
         source = "command line"
-    elif args.text_file is not None:
+    else:
         text = _read_text_file(args.text_file)
         source = str(args.text_file)
-    elif DEFAULT_LYRICS_FILE.is_file():
-        text = _read_text_file(DEFAULT_LYRICS_FILE)
-        source = str(DEFAULT_LYRICS_FILE)
-    else:
-        text = DEFAULT_TEXT
-        source = "built-in test sentence"
-        print(
-            "No local lyrics file found at "
-            f"{DEFAULT_LYRICS_FILE.relative_to(PROJECT_ROOT)}."
-        )
-        print(
-            "Using a short original test sentence. Boulevard of Broken Dreams "
-            "is the planned test song; keep its lyrics outside the repository."
-        )
-
     if not text:
         raise ValueError("Text must not be empty.")
-    return text, source
+    return text, source, args.voice or DEFAULT_VOICE, None
 
 
 def _read_text_file(path: Path) -> str:
@@ -126,13 +105,13 @@ def synthesize_mp3(text: str, voice: str) -> bytes:
 
 def main() -> None:
     args = parse_args()
-    text, source = resolve_text(args)
+    text, source, voice, output_dir = resolve_text(args)
     print(f"Text source: {source}")
-    print(f"Voice: {args.voice}")
+    print(f"Voice: {voice}")
 
-    mp3_bytes = synthesize_mp3(text, args.voice)
-    save_soundfile(mp3_bytes, args.name, audio_format="mp3")
-    wav_path = save_soundfile(mp3_bytes, args.name, audio_format="wav")
+    mp3_bytes = synthesize_mp3(text, voice)
+    save_soundfile(mp3_bytes, "speech_preview", audio_format="mp3", directory=output_dir)
+    wav_path = save_soundfile(mp3_bytes, "speech_preview", audio_format="wav", directory=output_dir)
 
     info = sf.info(str(wav_path))
     print(f"Sample rate: {info.samplerate} Hz")

@@ -91,14 +91,17 @@ Contains the implementation of the singing voice synthesis system.
 
 ### `songs/`
 
-Contains song-specific input data and generated results.
+One folder per song. The pipeline reads only that folder for everything it needs to know about the piece. Generated speech, timings, and audio go to `generated/<song>/`.
 
-A song may contain:
+```text
+songs/<name>/
+├── lyrics.txt    text read by TTS
+└── score.json    bpm, voice, octave, and one entry per syllable
+```
 
-- Lyrics
-- Melody and note information
-- Generated audio
-- Configuration and metadata
+A score entry has `syllable`, `word`, `note`, and `length`. Length `0.25` is a quarter note and `0.5` is a half note. Every syllable of one word must use the same note. `voice` is an Edge TTS voice name. `octave` is `"auto"` or a semitone offset such as `-12`.
+
+The included song is `twinkle_twinkle`, the first two lines of Twinkle, Twinkle, Little Star. The lyrics (Jane Taylor, 1806) and the traditional melody are public domain.
 
 ### `hardware/`
 
@@ -120,13 +123,13 @@ The hardware demonstrator is optional and is not the primary focus of the study 
 
 Contains experimental implementations and evaluation material.
 
-Experiments may include:
+The current speech-based pipeline has three phases:
 
-- TTS experiments
-- Pitch-shifting experiments
-- Timing and duration experiments
-- Phoneme-based synthesis experiments
-- Evaluation results and comparisons
+1. `02_text_to_speech/` speaks the lyric and stores one timing per word.
+2. `03_match_rhythm/` gives each word the duration from the score. The pitch stays spoken.
+3. `04_shift_pitch/` keeps that rhythm and moves each word onto its note.
+
+`experiments/sing.py --song <name>` runs all three. The sung result is `generated/<name>/sung.wav`.
 
 Experimental code does not necessarily represent the final implementation.
 

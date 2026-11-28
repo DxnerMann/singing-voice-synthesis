@@ -14,8 +14,9 @@ def save_soundfile(
     name: str,
     sample_rate: int | None = None,
     audio_format: str = "wav",
+    directory: Path | None = None,
 ) -> Path:
-    """Save audio into ``generated/``.
+    """Save audio into ``generated/``, or into ``directory`` when that is set.
 
     Samples are stored as WAV, same as before. Pass ``audio_format="mp3"`` to
     encode those samples as MP3.
@@ -26,7 +27,7 @@ def save_soundfile(
     keeps a PCM file instead of the lossy service file.
     """
     audio_format = _normalize_format(audio_format)
-    file_path = _output_path(name, audio_format)
+    file_path = _output_path(name, audio_format, directory)
     file_path.parent.mkdir(parents=True, exist_ok=True)
 
     if isinstance(audio, (bytes, bytearray)):
@@ -53,7 +54,7 @@ def _normalize_format(audio_format: str) -> str:
     return normalized
 
 
-def _output_path(name: str, audio_format: str) -> Path:
+def _output_path(name: str, audio_format: str, directory: Path | None = None) -> Path:
     if not isinstance(name, str):
         raise TypeError("A filename must be provided.")
 
@@ -72,7 +73,8 @@ def _output_path(name: str, audio_format: str) -> Path:
     else:
         filename += expected
 
-    return GENERATED_DIR / filename
+    root = GENERATED_DIR if directory is None else Path(directory)
+    return root / filename
 
 
 def _require_sample_rate(sample_rate) -> int:

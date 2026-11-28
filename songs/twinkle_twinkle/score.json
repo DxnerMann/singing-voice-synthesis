@@ -1,0 +1,24 @@
+{
+  "title": "Twinkle, Twinkle, Little Star",
+  "bpm": 120,
+  "voice": "en-US-GuyNeural",
+  "octave": "auto",
+  "source": "Public domain. Lyrics by Jane Taylor (1806). Melody: traditional French tune Ah! vous dirai-je, maman. First two lines only.",
+  "notes": [
+    {"syllable": "Twin", "word": "Twinkle", "note": "C4", "length": 0.25},
+    {"syllable": "kle", "word": "Twinkle", "note": "C4", "length": 0.25},
+    {"syllable": "twin", "word": "twinkle", "note": "G4", "length": 0.25},
+    {"syllable": "kle", "word": "twinkle", "note": "G4", "length": 0.25},
+    {"syllable": "lit", "word": "little", "note": "A4", "length": 0.25},
+    {"syllable": "tle", "word": "little", "note": "A4", "length": 0.25},
+    {"syllable": "star", "word": "star", "note": "G4", "length": 0.5},
+
+    {"syllable": "How", "word": "How", "note": "F4", "length": 0.25},
+    {"syllable": "I", "word": "I", "note": "F4", "length": 0.25},
+    {"syllable": "won", "word": "wonder", "note": "E4", "length": 0.25},
+    {"syllable": "der", "word": "wonder", "note": "E4", "length": 0.25},
+    {"syllable": "what", "word": "what", "note": "D4", "length": 0.25},
+    {"syllable": "you", "word": "you", "note": "D4", "length": 0.25},
+    {"syllable": "are", "word": "are", "note": "C4", "length": 0.5}
+  ]
+}

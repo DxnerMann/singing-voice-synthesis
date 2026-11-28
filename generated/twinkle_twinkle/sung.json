@@ -1,0 +1,110 @@
+{
+  "song": "twinkle_twinkle",
+  "audio": "generated/twinkle_twinkle/sung.wav",
+  "source_audio": "generated/twinkle_twinkle/speech.wav",
+  "sample_rate": 24000,
+  "spoken_hz": 145.1,
+  "octave_semitones": -12,
+  "words": [
+    {
+      "text": "Twinkle",
+      "note": "C4",
+      "target_hz": 130.81,
+      "start": 0.0,
+      "end": 1.0,
+      "samples": 24000,
+      "measured_hz": 130.84,
+      "error_semitones": 0.004
+    },
+    {
+      "text": "twinkle",
+      "note": "G4",
+      "target_hz": 196.0,
+      "start": 1.0,
+      "end": 2.0,
+      "samples": 24000,
+      "measured_hz": 195.38,
+      "error_semitones": -0.055
+    },
+    {
+      "text": "little",
+      "note": "A4",
+      "target_hz": 220.0,
+      "start": 2.0,
+      "end": 3.0,
+      "samples": 24000,
+      "measured_hz": 220.11,
+      "error_semitones": 0.009
+    },
+    {
+      "text": "star",
+      "note": "G4",
+      "target_hz": 196.0,
+      "start": 3.0,
+      "end": 4.0,
+      "samples": 24000,
+      "measured_hz": 196.3,
+      "error_semitones": 0.027
+    },
+    {
+      "text": "How",
+      "note": "F4",
+      "target_hz": 174.61,
+      "start": 4.0,
+      "end": 4.5,
+      "samples": 12000,
+      "measured_hz": 174.57,
+      "error_semitones": -0.004
+    },
+    {
+      "text": "I",
+      "note": "F4",
+      "target_hz": 174.61,
+      "start": 4.5,
+      "end": 5.0,
+      "samples": 12000,
+      "measured_hz": 174.75,
+      "error_semitones": 0.014
+    },
+    {
+      "text": "wonder",
+      "note": "E4",
+      "target_hz": 164.81,
+      "start": 5.0,
+      "end": 6.0,
+      "samples": 24000,
+      "measured_hz": 164.51,
+      "error_semitones": -0.031
+    },
+    {
+      "text": "what",
+      "note": "D4",
+      "target_hz": 146.83,
+      "start": 6.0,
+      "end": 6.5,
+      "samples": 12000,
+      "measured_hz": 147.1,
+      "error_semitones": 0.032
+    },
+    {
+      "text": "you",
+      "note": "D4",
+      "target_hz": 146.83,
+      "start": 6.5,
+      "end": 7.0,
+      "samples": 12000,
+      "measured_hz": 146.82,
+      "error_semitones": -0.001
+    },
+    {
+      "text": "are",
+      "note": "C4",
+      "target_hz": 130.81,
+      "start": 7.0,
+      "end": 8.0,
+      "samples": 24000,
+      "measured_hz": 131.44,
+      "error_semitones": 0.083
+    }
+  ]
+}
