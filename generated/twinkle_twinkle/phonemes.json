@@ -1,0 +1,191 @@
+{
+  "song": "twinkle_twinkle",
+  "language": "en-us",
+  "words": [
+    {
+      "text": "Twinkle",
+      "syllables": [
+        "Twin",
+        "kle"
+      ],
+      "notes": [
+        "C4",
+        "C4"
+      ],
+      "lengths": [
+        0.25,
+        0.25
+      ],
+      "phonemes": [
+        "t",
+        "w",
+        "ɪ",
+        "ŋ",
+        "k",
+        "əl"
+      ]
+    },
+    {
+      "text": "twinkle",
+      "syllables": [
+        "twin",
+        "kle"
+      ],
+      "notes": [
+        "G4",
+        "G4"
+      ],
+      "lengths": [
+        0.25,
+        0.25
+      ],
+      "phonemes": [
+        "t",
+        "w",
+        "ɪ",
+        "ŋ",
+        "k",
+        "əl"
+      ]
+    },
+    {
+      "text": "little",
+      "syllables": [
+        "lit",
+        "tle"
+      ],
+      "notes": [
+        "A4",
+        "A4"
+      ],
+      "lengths": [
+        0.25,
+        0.25
+      ],
+      "phonemes": [
+        "l",
+        "ɪ",
+        "ɾ",
+        "əl"
+      ]
+    },
+    {
+      "text": "star",
+      "syllables": [
+        "star"
+      ],
+      "notes": [
+        "G4"
+      ],
+      "lengths": [
+        0.5
+      ],
+      "phonemes": [
+        "s",
+        "t",
+        "ɑːɹ"
+      ]
+    },
+    {
+      "text": "How",
+      "syllables": [
+        "How"
+      ],
+      "notes": [
+        "F4"
+      ],
+      "lengths": [
+        0.25
+      ],
+      "phonemes": [
+        "h",
+        "aʊ"
+      ]
+    },
+    {
+      "text": "I",
+      "syllables": [
+        "I"
+      ],
+      "notes": [
+        "F4"
+      ],
+      "lengths": [
+        0.25
+      ],
+      "phonemes": [
+        "aɪ"
+      ]
+    },
+    {
+      "text": "wonder",
+      "syllables": [
+        "won",
+        "der"
+      ],
+      "notes": [
+        "E4",
+        "E4"
+      ],
+      "lengths": [
+        0.25,
+        0.25
+      ],
+      "phonemes": [
+        "w",
+        "ʌ",
+        "n",
+        "d",
+        "ɚ"
+      ]
+    },
+    {
+      "text": "what",
+      "syllables": [
+        "what"
+      ],
+      "notes": [
+        "D4"
+      ],
+      "lengths": [
+        0.25
+      ],
+      "phonemes": [
+        "w",
+        "ʌ",
+        "t"
+      ]
+    },
+    {
+      "text": "you",
+      "syllables": [
+        "you"
+      ],
+      "notes": [
+        "D4"
+      ],
+      "lengths": [
+        0.25
+      ],
+      "phonemes": [
+        "j",
+        "uː"
+      ]
+    },
+    {
+      "text": "are",
+      "syllables": [
+        "are"
+      ],
+      "notes": [
+        "C4"
+      ],
+      "lengths": [
+        0.5
+      ],
+      "phonemes": [
+        "ɑːɹ"
+      ]
+    }
+  ]
+}

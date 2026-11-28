@@ -141,6 +141,8 @@ Contains experimental implementations and evaluation material.
 
 The same run as one call is `python -m singing_synthesis --song <name>`. The phase scripts remain for listening to one step at a time.
 
+`phoneme_based/phonemize.py --song <name>` is the first step of the phoneme pipeline. It lists the espeak phonemes of each score word beside the syllables in the score. It writes no audio.
+
 Experimental code does not necessarily represent the final implementation.
 
 ## Hardware Demonstrator

@@ -1,0 +1,270 @@
+{
+  "song": "hot_cross_buns",
+  "language": "en-us",
+  "words": [
+    {
+      "text": "Hot",
+      "syllables": [
+        "Hot"
+      ],
+      "notes": [
+        "E4"
+      ],
+      "lengths": [
+        0.25
+      ],
+      "phonemes": [
+        "h",
+        "ɑː",
+        "t"
+      ]
+    },
+    {
+      "text": "cross",
+      "syllables": [
+        "cross"
+      ],
+      "notes": [
+        "D4"
+      ],
+      "lengths": [
+        0.25
+      ],
+      "phonemes": [
+        "k",
+        "ɹ",
+        "ɔ",
+        "s"
+      ]
+    },
+    {
+      "text": "buns",
+      "syllables": [
+        "buns"
+      ],
+      "notes": [
+        "C4"
+      ],
+      "lengths": [
+        0.5
+      ],
+      "phonemes": [
+        "b",
+        "ʌ",
+        "n",
+        "z"
+      ]
+    },
+    {
+      "text": "Hot",
+      "syllables": [
+        "Hot"
+      ],
+      "notes": [
+        "E4"
+      ],
+      "lengths": [
+        0.25
+      ],
+      "phonemes": [
+        "h",
+        "ɑː",
+        "t"
+      ]
+    },
+    {
+      "text": "cross",
+      "syllables": [
+        "cross"
+      ],
+      "notes": [
+        "D4"
+      ],
+      "lengths": [
+        0.25
+      ],
+      "phonemes": [
+        "k",
+        "ɹ",
+        "ɔ",
+        "s"
+      ]
+    },
+    {
+      "text": "buns",
+      "syllables": [
+        "buns"
+      ],
+      "notes": [
+        "C4"
+      ],
+      "lengths": [
+        0.5
+      ],
+      "phonemes": [
+        "b",
+        "ʌ",
+        "n",
+        "z"
+      ]
+    },
+    {
+      "text": "One",
+      "syllables": [
+        "One"
+      ],
+      "notes": [
+        "C4"
+      ],
+      "lengths": [
+        0.125
+      ],
+      "phonemes": [
+        "w",
+        "ʌ",
+        "n"
+      ]
+    },
+    {
+      "text": "a",
+      "syllables": [
+        "a"
+      ],
+      "notes": [
+        "C4"
+      ],
+      "lengths": [
+        0.125
+      ],
+      "phonemes": [
+        "eɪ"
+      ]
+    },
+    {
+      "text": "penny",
+      "syllables": [
+        "pen",
+        "ny"
+      ],
+      "notes": [
+        "C4",
+        "C4"
+      ],
+      "lengths": [
+        0.125,
+        0.125
+      ],
+      "phonemes": [
+        "p",
+        "ɛ",
+        "n",
+        "i"
+      ]
+    },
+    {
+      "text": "two",
+      "syllables": [
+        "two"
+      ],
+      "notes": [
+        "D4"
+      ],
+      "lengths": [
+        0.125
+      ],
+      "phonemes": [
+        "t",
+        "uː"
+      ]
+    },
+    {
+      "text": "a",
+      "syllables": [
+        "a"
+      ],
+      "notes": [
+        "D4"
+      ],
+      "lengths": [
+        0.125
+      ],
+      "phonemes": [
+        "eɪ"
+      ]
+    },
+    {
+      "text": "penny",
+      "syllables": [
+        "pen",
+        "ny"
+      ],
+      "notes": [
+        "D4",
+        "D4"
+      ],
+      "lengths": [
+        0.125,
+        0.125
+      ],
+      "phonemes": [
+        "p",
+        "ɛ",
+        "n",
+        "i"
+      ]
+    },
+    {
+      "text": "Hot",
+      "syllables": [
+        "Hot"
+      ],
+      "notes": [
+        "E4"
+      ],
+      "lengths": [
+        0.25
+      ],
+      "phonemes": [
+        "h",
+        "ɑː",
+        "t"
+      ]
+    },
+    {
+      "text": "cross",
+      "syllables": [
+        "cross"
+      ],
+      "notes": [
+        "D4"
+      ],
+      "lengths": [
+        0.25
+      ],
+      "phonemes": [
+        "k",
+        "ɹ",
+        "ɔ",
+        "s"
+      ]
+    },
+    {
+      "text": "buns",
+      "syllables": [
+        "buns"
+      ],
+      "notes": [
+        "C4"
+      ],
+      "lengths": [
+        0.5
+      ],
+      "phonemes": [
+        "b",
+        "ʌ",
+        "n",
+        "z"
+      ]
+    }
+  ]
+}
