@@ -87,7 +87,15 @@ docs/
 
 ### `src/`
 
-Contains the implementation of the singing voice synthesis system.
+Contains the singing voice synthesis system.
+
+`singing_synthesis.synthesize` reads one song folder and writes one WAV file. From the project root:
+
+```text
+python -m singing_synthesis --song hot_cross_buns
+```
+
+The result is `generated/<song>/sung.wav`. The speech recording used as input to the pitch shift is kept beside it.
 
 ### `songs/`
 
@@ -123,13 +131,15 @@ The hardware demonstrator is optional and is not the primary focus of the study 
 
 Contains experimental implementations and evaluation material.
 
-The current speech-based pipeline has three phases:
+`01_basic_audio/` plays a score as sine tones.
 
-1. `02_text_to_speech/` speaks the lyric and stores one timing per word.
-2. `03_match_rhythm/` gives each word the duration from the score. The pitch stays spoken.
-3. `04_shift_pitch/` keeps that rhythm and moves each word onto its note.
+`speech_based/` is the speech pipeline. It has three phases:
 
-`experiments/sing.py --song <name>` runs all three. The sung result is `generated/<name>/sung.wav`.
+1. `speak.py` speaks the lyric and stores one timing per word.
+2. `match_rhythm.py` gives each word the duration from the score. The pitch stays spoken.
+3. `shift_pitch.py` keeps that rhythm and moves each word onto its note.
+
+The same run as one call is `python -m singing_synthesis --song <name>`. The phase scripts remain for listening to one step at a time.
 
 Experimental code does not necessarily represent the final implementation.
 

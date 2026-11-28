@@ -5,7 +5,7 @@ The pitch stays the pitch of the TTS recording. This phase only answers
 "how long is this word in the song?" Consonants at the edges keep roughly
 their spoken length. The vowel takes the rest of the note.
 
-    python experiments/03_match_rhythm/match_rhythm.py --song twinkle_twinkle
+    python experiments/speech_based/match_rhythm.py --song twinkle_twinkle
 """
 
 import argparse

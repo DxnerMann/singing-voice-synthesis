@@ -9,8 +9,8 @@ shape of the TTS voice.
 The octave comes from the score. "auto" picks -12, 0, or +12 so the notes
 sit near the speaking pitch. The intervals stay the intervals of the score.
 
-    python experiments/04_shift_pitch/shift_pitch.py --song twinkle_twinkle
-    python experiments/04_shift_pitch/shift_pitch.py --song twinkle_twinkle --octave 0
+    python experiments/speech_based/shift_pitch.py --song twinkle_twinkle
+    python experiments/speech_based/shift_pitch.py --song twinkle_twinkle --octave 0
 """
 
 import argparse

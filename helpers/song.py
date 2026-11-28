@@ -77,7 +77,7 @@ def load_word_timings(name: str) -> tuple[dict, Path]:
     if not path.is_file():
         raise FileNotFoundError(
             f"Word timings not found: {path}. "
-            "Run experiments/02_text_to_speech/tts_with_word_boundaries.py "
+            "Run experiments/speech_based/speak.py "
             f"--song {name} first."
         )
     payload = json.loads(path.read_text(encoding="utf-8"))

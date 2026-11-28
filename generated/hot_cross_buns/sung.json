@@ -3,7 +3,7 @@
   "audio": "generated/hot_cross_buns/sung.wav",
   "source_audio": "generated/hot_cross_buns/speech.wav",
   "sample_rate": 24000,
-  "spoken_hz": 156.73,
+  "spoken_hz": 156.4,
   "octave_semitones": -12,
   "words": [
     {
@@ -33,8 +33,8 @@
       "start": 1.2,
       "end": 2.4,
       "samples": 28800,
-      "measured_hz": 130.56,
-      "error_semitones": -0.034
+      "measured_hz": 130.35,
+      "error_semitones": -0.061
     },
     {
       "text": "Hot",
@@ -103,8 +103,8 @@
       "start": 6.0,
       "end": 6.3,
       "samples": 7200,
-      "measured_hz": 68.64,
-      "error_semitones": -13.165
+      "measured_hz": 147.3,
+      "error_semitones": 0.056
     },
     {
       "text": "a",
@@ -113,8 +113,8 @@
       "start": 6.3,
       "end": 6.6,
       "samples": 7200,
-      "measured_hz": 147.05,
-      "error_semitones": 0.026
+      "measured_hz": 147.03,
+      "error_semitones": 0.023
     },
     {
       "text": "penny",
@@ -123,8 +123,8 @@
       "start": 6.6,
       "end": 7.2,
       "samples": 14400,
-      "measured_hz": 146.48,
-      "error_semitones": -0.041
+      "measured_hz": 146.5,
+      "error_semitones": -0.039
     },
     {
       "text": "Hot",

@@ -2,9 +2,9 @@
 
 The service returns MP3. The MP3 is kept as the original service output.
 A WAV copy is written beside it. This script does not store word timings.
-The singing pipeline uses tts_with_word_boundaries.py for that.
+The singing pipeline uses speak.py for that.
 
-    python experiments/02_text_to_speech/tts_with_online_service.py --song twinkle_twinkle
+    python experiments/speech_based/speak_audio_only.py --song twinkle_twinkle
 """
 
 import argparse
