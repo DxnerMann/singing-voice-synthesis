@@ -1,0 +1,618 @@
+{
+  "song": "hot_cross_buns",
+  "language": "en-us",
+  "bpm": 100.0,
+  "consonant_seconds": 0.05,
+  "seconds": 9.6,
+  "words": [
+    {
+      "text": "Hot",
+      "split": "vowels",
+      "phonemes": [
+        "h",
+        "ɑː",
+        "t"
+      ],
+      "syllables": [
+        {
+          "syllable": "Hot",
+          "note": "E4",
+          "frequency": 329.63,
+          "seconds": 0.6,
+          "start": 0.0,
+          "phonemes": [
+            {
+              "phoneme": "h",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 0.0
+            },
+            {
+              "phoneme": "ɑː",
+              "kind": "vowel",
+              "seconds": 0.5,
+              "start": 0.05
+            },
+            {
+              "phoneme": "t",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 0.55
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "cross",
+      "split": "vowels",
+      "phonemes": [
+        "k",
+        "ɹ",
+        "ɔ",
+        "s"
+      ],
+      "syllables": [
+        {
+          "syllable": "cross",
+          "note": "D4",
+          "frequency": 293.66,
+          "seconds": 0.6,
+          "start": 0.6,
+          "phonemes": [
+            {
+              "phoneme": "k",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 0.6
+            },
+            {
+              "phoneme": "ɹ",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 0.65
+            },
+            {
+              "phoneme": "ɔ",
+              "kind": "vowel",
+              "seconds": 0.45,
+              "start": 0.7
+            },
+            {
+              "phoneme": "s",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 1.15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "buns",
+      "split": "vowels",
+      "phonemes": [
+        "b",
+        "ʌ",
+        "n",
+        "z"
+      ],
+      "syllables": [
+        {
+          "syllable": "buns",
+          "note": "C4",
+          "frequency": 261.63,
+          "seconds": 1.2,
+          "start": 1.2,
+          "phonemes": [
+            {
+              "phoneme": "b",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 1.2
+            },
+            {
+              "phoneme": "ʌ",
+              "kind": "vowel",
+              "seconds": 1.05,
+              "start": 1.25
+            },
+            {
+              "phoneme": "n",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 2.3
+            },
+            {
+              "phoneme": "z",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 2.35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Hot",
+      "split": "vowels",
+      "phonemes": [
+        "h",
+        "ɑː",
+        "t"
+      ],
+      "syllables": [
+        {
+          "syllable": "Hot",
+          "note": "E4",
+          "frequency": 329.63,
+          "seconds": 0.6,
+          "start": 2.4,
+          "phonemes": [
+            {
+              "phoneme": "h",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 2.4
+            },
+            {
+              "phoneme": "ɑː",
+              "kind": "vowel",
+              "seconds": 0.5,
+              "start": 2.45
+            },
+            {
+              "phoneme": "t",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 2.95
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "cross",
+      "split": "vowels",
+      "phonemes": [
+        "k",
+        "ɹ",
+        "ɔ",
+        "s"
+      ],
+      "syllables": [
+        {
+          "syllable": "cross",
+          "note": "D4",
+          "frequency": 293.66,
+          "seconds": 0.6,
+          "start": 3.0,
+          "phonemes": [
+            {
+              "phoneme": "k",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 3.0
+            },
+            {
+              "phoneme": "ɹ",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 3.05
+            },
+            {
+              "phoneme": "ɔ",
+              "kind": "vowel",
+              "seconds": 0.45,
+              "start": 3.1
+            },
+            {
+              "phoneme": "s",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 3.55
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "buns",
+      "split": "vowels",
+      "phonemes": [
+        "b",
+        "ʌ",
+        "n",
+        "z"
+      ],
+      "syllables": [
+        {
+          "syllable": "buns",
+          "note": "C4",
+          "frequency": 261.63,
+          "seconds": 1.2,
+          "start": 3.6,
+          "phonemes": [
+            {
+              "phoneme": "b",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 3.6
+            },
+            {
+              "phoneme": "ʌ",
+              "kind": "vowel",
+              "seconds": 1.05,
+              "start": 3.65
+            },
+            {
+              "phoneme": "n",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 4.7
+            },
+            {
+              "phoneme": "z",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 4.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "One",
+      "split": "vowels",
+      "phonemes": [
+        "w",
+        "ʌ",
+        "n"
+      ],
+      "syllables": [
+        {
+          "syllable": "One",
+          "note": "C4",
+          "frequency": 261.63,
+          "seconds": 0.3,
+          "start": 4.8,
+          "phonemes": [
+            {
+              "phoneme": "w",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 4.8
+            },
+            {
+              "phoneme": "ʌ",
+              "kind": "vowel",
+              "seconds": 0.2,
+              "start": 4.85
+            },
+            {
+              "phoneme": "n",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 5.05
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "a",
+      "split": "vowels",
+      "phonemes": [
+        "eɪ"
+      ],
+      "syllables": [
+        {
+          "syllable": "a",
+          "note": "C4",
+          "frequency": 261.63,
+          "seconds": 0.3,
+          "start": 5.1,
+          "phonemes": [
+            {
+              "phoneme": "eɪ",
+              "kind": "vowel",
+              "seconds": 0.3,
+              "start": 5.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "penny",
+      "split": "vowels",
+      "phonemes": [
+        "p",
+        "ɛ",
+        "n",
+        "i"
+      ],
+      "syllables": [
+        {
+          "syllable": "pen",
+          "note": "C4",
+          "frequency": 261.63,
+          "seconds": 0.3,
+          "start": 5.4,
+          "phonemes": [
+            {
+              "phoneme": "p",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 5.4
+            },
+            {
+              "phoneme": "ɛ",
+              "kind": "vowel",
+              "seconds": 0.25,
+              "start": 5.45
+            }
+          ]
+        },
+        {
+          "syllable": "ny",
+          "note": "C4",
+          "frequency": 261.63,
+          "seconds": 0.3,
+          "start": 5.7,
+          "phonemes": [
+            {
+              "phoneme": "n",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 5.7
+            },
+            {
+              "phoneme": "i",
+              "kind": "vowel",
+              "seconds": 0.25,
+              "start": 5.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "two",
+      "split": "vowels",
+      "phonemes": [
+        "t",
+        "uː"
+      ],
+      "syllables": [
+        {
+          "syllable": "two",
+          "note": "D4",
+          "frequency": 293.66,
+          "seconds": 0.3,
+          "start": 6.0,
+          "phonemes": [
+            {
+              "phoneme": "t",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 6.0
+            },
+            {
+              "phoneme": "uː",
+              "kind": "vowel",
+              "seconds": 0.25,
+              "start": 6.05
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "a",
+      "split": "vowels",
+      "phonemes": [
+        "eɪ"
+      ],
+      "syllables": [
+        {
+          "syllable": "a",
+          "note": "D4",
+          "frequency": 293.66,
+          "seconds": 0.3,
+          "start": 6.3,
+          "phonemes": [
+            {
+              "phoneme": "eɪ",
+              "kind": "vowel",
+              "seconds": 0.3,
+              "start": 6.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "penny",
+      "split": "vowels",
+      "phonemes": [
+        "p",
+        "ɛ",
+        "n",
+        "i"
+      ],
+      "syllables": [
+        {
+          "syllable": "pen",
+          "note": "D4",
+          "frequency": 293.66,
+          "seconds": 0.3,
+          "start": 6.6,
+          "phonemes": [
+            {
+              "phoneme": "p",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 6.6
+            },
+            {
+              "phoneme": "ɛ",
+              "kind": "vowel",
+              "seconds": 0.25,
+              "start": 6.65
+            }
+          ]
+        },
+        {
+          "syllable": "ny",
+          "note": "D4",
+          "frequency": 293.66,
+          "seconds": 0.3,
+          "start": 6.9,
+          "phonemes": [
+            {
+              "phoneme": "n",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 6.9
+            },
+            {
+              "phoneme": "i",
+              "kind": "vowel",
+              "seconds": 0.25,
+              "start": 6.95
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Hot",
+      "split": "vowels",
+      "phonemes": [
+        "h",
+        "ɑː",
+        "t"
+      ],
+      "syllables": [
+        {
+          "syllable": "Hot",
+          "note": "E4",
+          "frequency": 329.63,
+          "seconds": 0.6,
+          "start": 7.2,
+          "phonemes": [
+            {
+              "phoneme": "h",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 7.2
+            },
+            {
+              "phoneme": "ɑː",
+              "kind": "vowel",
+              "seconds": 0.5,
+              "start": 7.25
+            },
+            {
+              "phoneme": "t",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 7.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "cross",
+      "split": "vowels",
+      "phonemes": [
+        "k",
+        "ɹ",
+        "ɔ",
+        "s"
+      ],
+      "syllables": [
+        {
+          "syllable": "cross",
+          "note": "D4",
+          "frequency": 293.66,
+          "seconds": 0.6,
+          "start": 7.8,
+          "phonemes": [
+            {
+              "phoneme": "k",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 7.8
+            },
+            {
+              "phoneme": "ɹ",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 7.85
+            },
+            {
+              "phoneme": "ɔ",
+              "kind": "vowel",
+              "seconds": 0.45,
+              "start": 7.9
+            },
+            {
+              "phoneme": "s",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 8.35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "buns",
+      "split": "vowels",
+      "phonemes": [
+        "b",
+        "ʌ",
+        "n",
+        "z"
+      ],
+      "syllables": [
+        {
+          "syllable": "buns",
+          "note": "C4",
+          "frequency": 261.63,
+          "seconds": 1.2,
+          "start": 8.4,
+          "phonemes": [
+            {
+              "phoneme": "b",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 8.4
+            },
+            {
+              "phoneme": "ʌ",
+              "kind": "vowel",
+              "seconds": 1.05,
+              "start": 8.45
+            },
+            {
+              "phoneme": "n",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 9.5
+            },
+            {
+              "phoneme": "z",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 9.55
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

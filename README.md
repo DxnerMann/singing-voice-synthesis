@@ -143,6 +143,14 @@ The same run as one call is `python -m singing_synthesis --song <name>`. The pha
 
 `phoneme_based/phonemize.py --song <name>` is the first step of the phoneme pipeline. It lists the espeak phonemes of each score word beside the syllables in the score. It writes no audio.
 
+`phoneme_based/assign_timing.py --song <name>` is the second step. It places those phonemes on the score syllables and gives each one a note and a duration. A consonant stays short. The vowel keeps the rest of the note. It writes no audio.
+
+`phoneme_based/synthesize.py --song <name>` is the third step. It reads that timing and writes `generated/<name>/phoneme.wav`. Each vowel is a tone at the note frequency. Each consonant is a short noise.
+
+`phoneme_based/formants.py --song <name>` is the fourth step. It keeps that timing and writes `generated/<name>/formant.wav`. Each vowel is a buzz at the note frequency, shaped by the vowel's formants. Consonants stay short noise.
+
+`phoneme_based/voice.py --song <name>` is the fifth step. It writes `generated/<name>/voice.wav`. The buzz continues through voiced consonants. Voiceless consonants are filtered noise. Longer vowels get a light vibrato.
+
 Experimental code does not necessarily represent the final implementation.
 
 ## Hardware Demonstrator

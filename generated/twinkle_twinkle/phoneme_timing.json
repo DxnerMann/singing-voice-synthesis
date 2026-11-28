@@ -1,0 +1,446 @@
+{
+  "song": "twinkle_twinkle",
+  "language": "en-us",
+  "bpm": 120.0,
+  "consonant_seconds": 0.05,
+  "seconds": 8.0,
+  "words": [
+    {
+      "text": "Twinkle",
+      "split": "vowels",
+      "phonemes": [
+        "t",
+        "w",
+        "ɪ",
+        "ŋ",
+        "k",
+        "əl"
+      ],
+      "syllables": [
+        {
+          "syllable": "Twin",
+          "note": "C4",
+          "frequency": 261.63,
+          "seconds": 0.5,
+          "start": 0.0,
+          "phonemes": [
+            {
+              "phoneme": "t",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 0.0
+            },
+            {
+              "phoneme": "w",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 0.05
+            },
+            {
+              "phoneme": "ɪ",
+              "kind": "vowel",
+              "seconds": 0.35,
+              "start": 0.1
+            },
+            {
+              "phoneme": "ŋ",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 0.45
+            }
+          ]
+        },
+        {
+          "syllable": "kle",
+          "note": "C4",
+          "frequency": 261.63,
+          "seconds": 0.5,
+          "start": 0.5,
+          "phonemes": [
+            {
+              "phoneme": "k",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 0.5
+            },
+            {
+              "phoneme": "əl",
+              "kind": "vowel",
+              "seconds": 0.45,
+              "start": 0.55
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "twinkle",
+      "split": "vowels",
+      "phonemes": [
+        "t",
+        "w",
+        "ɪ",
+        "ŋ",
+        "k",
+        "əl"
+      ],
+      "syllables": [
+        {
+          "syllable": "twin",
+          "note": "G4",
+          "frequency": 392.0,
+          "seconds": 0.5,
+          "start": 1.0,
+          "phonemes": [
+            {
+              "phoneme": "t",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 1.0
+            },
+            {
+              "phoneme": "w",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 1.05
+            },
+            {
+              "phoneme": "ɪ",
+              "kind": "vowel",
+              "seconds": 0.35,
+              "start": 1.1
+            },
+            {
+              "phoneme": "ŋ",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 1.45
+            }
+          ]
+        },
+        {
+          "syllable": "kle",
+          "note": "G4",
+          "frequency": 392.0,
+          "seconds": 0.5,
+          "start": 1.5,
+          "phonemes": [
+            {
+              "phoneme": "k",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 1.5
+            },
+            {
+              "phoneme": "əl",
+              "kind": "vowel",
+              "seconds": 0.45,
+              "start": 1.55
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "little",
+      "split": "vowels",
+      "phonemes": [
+        "l",
+        "ɪ",
+        "ɾ",
+        "əl"
+      ],
+      "syllables": [
+        {
+          "syllable": "lit",
+          "note": "A4",
+          "frequency": 440.0,
+          "seconds": 0.5,
+          "start": 2.0,
+          "phonemes": [
+            {
+              "phoneme": "l",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 2.0
+            },
+            {
+              "phoneme": "ɪ",
+              "kind": "vowel",
+              "seconds": 0.45,
+              "start": 2.05
+            }
+          ]
+        },
+        {
+          "syllable": "tle",
+          "note": "A4",
+          "frequency": 440.0,
+          "seconds": 0.5,
+          "start": 2.5,
+          "phonemes": [
+            {
+              "phoneme": "ɾ",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 2.5
+            },
+            {
+              "phoneme": "əl",
+              "kind": "vowel",
+              "seconds": 0.45,
+              "start": 2.55
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "star",
+      "split": "vowels",
+      "phonemes": [
+        "s",
+        "t",
+        "ɑːɹ"
+      ],
+      "syllables": [
+        {
+          "syllable": "star",
+          "note": "G4",
+          "frequency": 392.0,
+          "seconds": 1.0,
+          "start": 3.0,
+          "phonemes": [
+            {
+              "phoneme": "s",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 3.0
+            },
+            {
+              "phoneme": "t",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 3.05
+            },
+            {
+              "phoneme": "ɑːɹ",
+              "kind": "vowel",
+              "seconds": 0.9,
+              "start": 3.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "How",
+      "split": "vowels",
+      "phonemes": [
+        "h",
+        "aʊ"
+      ],
+      "syllables": [
+        {
+          "syllable": "How",
+          "note": "F4",
+          "frequency": 349.23,
+          "seconds": 0.5,
+          "start": 4.0,
+          "phonemes": [
+            {
+              "phoneme": "h",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 4.0
+            },
+            {
+              "phoneme": "aʊ",
+              "kind": "vowel",
+              "seconds": 0.45,
+              "start": 4.05
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "I",
+      "split": "vowels",
+      "phonemes": [
+        "aɪ"
+      ],
+      "syllables": [
+        {
+          "syllable": "I",
+          "note": "F4",
+          "frequency": 349.23,
+          "seconds": 0.5,
+          "start": 4.5,
+          "phonemes": [
+            {
+              "phoneme": "aɪ",
+              "kind": "vowel",
+              "seconds": 0.5,
+              "start": 4.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "wonder",
+      "split": "vowels",
+      "phonemes": [
+        "w",
+        "ʌ",
+        "n",
+        "d",
+        "ɚ"
+      ],
+      "syllables": [
+        {
+          "syllable": "won",
+          "note": "E4",
+          "frequency": 329.63,
+          "seconds": 0.5,
+          "start": 5.0,
+          "phonemes": [
+            {
+              "phoneme": "w",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 5.0
+            },
+            {
+              "phoneme": "ʌ",
+              "kind": "vowel",
+              "seconds": 0.4,
+              "start": 5.05
+            },
+            {
+              "phoneme": "n",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 5.45
+            }
+          ]
+        },
+        {
+          "syllable": "der",
+          "note": "E4",
+          "frequency": 329.63,
+          "seconds": 0.5,
+          "start": 5.5,
+          "phonemes": [
+            {
+              "phoneme": "d",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 5.5
+            },
+            {
+              "phoneme": "ɚ",
+              "kind": "vowel",
+              "seconds": 0.45,
+              "start": 5.55
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "what",
+      "split": "vowels",
+      "phonemes": [
+        "w",
+        "ʌ",
+        "t"
+      ],
+      "syllables": [
+        {
+          "syllable": "what",
+          "note": "D4",
+          "frequency": 293.66,
+          "seconds": 0.5,
+          "start": 6.0,
+          "phonemes": [
+            {
+              "phoneme": "w",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 6.0
+            },
+            {
+              "phoneme": "ʌ",
+              "kind": "vowel",
+              "seconds": 0.4,
+              "start": 6.05
+            },
+            {
+              "phoneme": "t",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 6.45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "you",
+      "split": "vowels",
+      "phonemes": [
+        "j",
+        "uː"
+      ],
+      "syllables": [
+        {
+          "syllable": "you",
+          "note": "D4",
+          "frequency": 293.66,
+          "seconds": 0.5,
+          "start": 6.5,
+          "phonemes": [
+            {
+              "phoneme": "j",
+              "kind": "consonant",
+              "seconds": 0.05,
+              "start": 6.5
+            },
+            {
+              "phoneme": "uː",
+              "kind": "vowel",
+              "seconds": 0.45,
+              "start": 6.55
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "are",
+      "split": "vowels",
+      "phonemes": [
+        "ɑːɹ"
+      ],
+      "syllables": [
+        {
+          "syllable": "are",
+          "note": "C4",
+          "frequency": 261.63,
+          "seconds": 1.0,
+          "start": 7.0,
+          "phonemes": [
+            {
+              "phoneme": "ɑːɹ",
+              "kind": "vowel",
+              "seconds": 1.0,
+              "start": 7.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
