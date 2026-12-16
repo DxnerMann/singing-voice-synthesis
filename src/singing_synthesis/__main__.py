@@ -1,6 +1,7 @@
-"""Sing one song folder.
+"""Sing one song folder with one of the two methods.
 
     python -m singing_synthesis --song hot_cross_buns
+    python -m singing_synthesis --song hot_cross_buns --method phoneme
 """
 
 import argparse
@@ -13,7 +14,7 @@ for _path in (_SRC, _ROOT):
     if str(_path) not in sys.path:
         sys.path.insert(0, str(_path))
 
-from singing_synthesis import synthesize
+from singing_synthesis import synthesize, synthesize_phoneme
 
 
 def main() -> None:
@@ -22,14 +23,25 @@ def main() -> None:
     )
     parser.add_argument("--song", required=True, help="Folder name under songs/.")
     parser.add_argument(
+        "--method",
+        choices=("speech", "phoneme"),
+        default="speech",
+        help="speech retimes a TTS voice. phoneme builds the voice from phonemes.",
+    )
+    parser.add_argument(
         "--octave",
         default=None,
-        help="Override the octave in the score. 'auto' or semitones.",
+        help="Speech method only. Override the octave in the score. 'auto' or semitones.",
     )
     parser.add_argument("--play", action="store_true", help="Play the sung file.")
     args = parser.parse_args()
 
-    wav_path = synthesize(args.song, octave=args.octave)
+    if args.method == "phoneme":
+        if args.octave is not None:
+            raise SystemExit("--octave applies only to --method speech.")
+        wav_path = synthesize_phoneme(args.song)
+    else:
+        wav_path = synthesize(args.song, octave=args.octave)
     print(f"Sung audio: {wav_path}")
     if not args.play:
         return

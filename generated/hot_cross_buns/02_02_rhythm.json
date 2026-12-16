@@ -1,7 +1,7 @@
 {
   "song": "hot_cross_buns",
-  "audio": "generated/hot_cross_buns/rhythm.wav",
-  "source_audio": "generated/hot_cross_buns/speech.wav",
+  "audio": "generated/hot_cross_buns/02_02_rhythm.wav",
+  "source_audio": "generated/hot_cross_buns/02_01_speech.wav",
   "sample_rate": 24000,
   "bpm": 100,
   "pitch": "spoken",

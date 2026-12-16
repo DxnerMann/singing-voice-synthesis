@@ -73,7 +73,7 @@ def main():
 
     audio = generate_melody(melody_sequence, bpm, SAMPLE_RATE)
 
-    save_soundfile(audio, "sine", SAMPLE_RATE, directory=output_directory(song["name"]))
+    save_soundfile(audio, "01_01_sine", SAMPLE_RATE, directory=output_directory(song["name"]))
 
     if args.no_play:
         return

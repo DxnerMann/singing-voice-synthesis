@@ -9,8 +9,8 @@ shape of the TTS voice.
 The octave comes from the score. "auto" picks -12, 0, or +12 so the notes
 sit near the speaking pitch. The intervals stay the intervals of the score.
 
-    python experiments/speech_based/shift_pitch.py --song twinkle_twinkle
-    python experiments/speech_based/shift_pitch.py --song twinkle_twinkle --octave 0
+    python experiments/02_speech_based/shift_pitch.py --song twinkle_twinkle
+    python experiments/02_speech_based/shift_pitch.py --song twinkle_twinkle --octave 0
 """
 
 import argparse
@@ -88,7 +88,7 @@ def main() -> None:
         pitch_shift_semitones=float(octave),
     )
     wav_path = save_soundfile(
-        rendered, "sung", sample_rate, directory=output_directory(song["name"])
+        rendered, "02_03_sung", sample_rate, directory=output_directory(song["name"])
     )
 
     print(

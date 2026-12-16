@@ -1,9 +1,9 @@
 """
 Run the speech-based pipeline in src for one song folder.
 
-    python experiments/speech_based/sing.py --song twinkle_twinkle
+    python experiments/02_speech_based/sing.py --song twinkle_twinkle
 
-The sung file is generated/<name>/sung.wav.
+The sung file is generated/<name>/02_03_sung.wav.
 The separate phase scripts in this folder still run one step at a time.
 """
 

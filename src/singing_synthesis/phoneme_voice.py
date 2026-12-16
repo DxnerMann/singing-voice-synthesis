@@ -1,34 +1,12 @@
+"""Continuous voiced source for the phoneme pipeline.
+
+Voiced consonants stay on the glottal buzz. Voiceless consonants are
+filtered noise. Longer vowels get a light vibrato. No files are written.
 """
-Keep one buzz running through every voiced sound.
-
-Vowels still use their formants. Voiced consonants (n, l, w, b, z, ...) stay
-on that same buzz, with the resonances of the consonant. Only voiceless
-sounds (p, t, k, s, h, ...) become noise, and each kind of noise is filtered:
-a stop is a short burst, s is a bright hiss, h is a soft breath shaped like
-the following vowel. Vowels longer than 0.4 s get a light vibrato.
-
-The timing still comes from assign_timing.py.
-
-    python experiments/phoneme_based/voice.py --song hot_cross_buns
-"""
-
-import argparse
-import sys
-from pathlib import Path
 
 import numpy as np
-import sounddevice as sd
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-PHONEME_DIR = Path(__file__).resolve().parent
-for folder in (PROJECT_ROOT, PHONEME_DIR):
-    if str(folder) not in sys.path:
-        sys.path.insert(0, str(folder))
-
-import formants
-import synthesize
-from helpers.save_soundfile import save_soundfile
-from helpers.song import add_song_argument, output_directory
+from singing_synthesis import formant as formants
 
 SAMPLE_RATE = formants.SAMPLE_RATE
 VOWEL_AMPLITUDE = formants.VOWEL_AMPLITUDE
@@ -92,15 +70,6 @@ UNVOICED = {
     "ʔ": ("burst", ("band", 400.0, 2000.0), 0.10),
     "tʃ": ("burst", ("high", 3000.0), 0.18),
 }
-
-
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Render a continuous voiced source, with filtered voiceless sounds."
-    )
-    add_song_argument(parser)
-    parser.add_argument("--no-play", action="store_true")
-    return parser.parse_args()
 
 
 def phone_key(phone: str) -> str:
@@ -423,21 +392,3 @@ def render_song(timing: dict, sample_rate: int) -> np.ndarray:
         raise ValueError("The timing list has no phonemes to render.")
     return np.concatenate(pieces)
 
-
-def main() -> None:
-    args = parse_args()
-    timing = synthesize.load_timing(args.song)
-    print(f"Song: {timing.get('song', args.song)}")
-    print(f"{'word':<12} {'phone':<6} {'note':<6} frequency  sound")
-    audio = render_song(timing, SAMPLE_RATE)
-    save_soundfile(audio, "voice", SAMPLE_RATE, directory=output_directory(args.song))
-    if args.no_play:
-        return
-    print("Playing voice...")
-    sd.play(audio, SAMPLE_RATE)
-    sd.wait()
-    print("Done.")
-
-
-if __name__ == "__main__":
-    main()

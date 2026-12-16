@@ -4,7 +4,7 @@ The service returns MP3. The MP3 is kept as the original service output.
 A WAV copy is written beside it. This script does not store word timings.
 The singing pipeline uses speak.py for that.
 
-    python experiments/speech_based/speak_audio_only.py --song twinkle_twinkle
+    python experiments/02_speech_based/speak_audio_only.py --song twinkle_twinkle
 """
 
 import argparse
@@ -110,8 +110,8 @@ def main() -> None:
     print(f"Voice: {voice}")
 
     mp3_bytes = synthesize_mp3(text, voice)
-    save_soundfile(mp3_bytes, "speech_preview", audio_format="mp3", directory=output_dir)
-    wav_path = save_soundfile(mp3_bytes, "speech_preview", audio_format="wav", directory=output_dir)
+    save_soundfile(mp3_bytes, "02_00_speech_preview", audio_format="mp3", directory=output_dir)
+    wav_path = save_soundfile(mp3_bytes, "02_00_speech_preview", audio_format="wav", directory=output_dir)
 
     info = sf.info(str(wav_path))
     print(f"Sample rate: {info.samplerate} Hz")

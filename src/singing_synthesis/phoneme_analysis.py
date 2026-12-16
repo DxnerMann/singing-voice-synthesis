@@ -1,59 +1,80 @@
-"""
-Give each phoneme the note and duration of its score syllable.
+"""Phonemes and note timings for the phoneme pipeline.
 
-No audio is written. Phonemes come from espeak, one score word at a time,
-the same way as phonemize.py. The language comes from the score, or from the
-voice name when the score does not set one.
-
-Each vowel is the nucleus of one syllable. A single consonant between vowels
-starts the next syllable. In a longer cluster the first consonant stays with
-the previous syllable and the rest start the next one. ŋ always stays, because
-it cannot start an English syllable. When espeak finds a different number of
-vowels than the score has syllables, extra vowels share a note and a missing
-vowel is held across the extra notes.
-
-Inside a syllable every consonant gets a short fixed duration. The vowel keeps
-the rest of the note. On a very short note the consonants shrink so the vowel
-still receives half of the note.
-
-    python experiments/phoneme_based/assign_timing.py --song hot_cross_buns
+espeak splits each score word. Those phonemes are placed on the score
+syllables, and each one receives a note and a duration. No audio is written.
 """
 
-import argparse
-import json
-import sys
-from pathlib import Path
+from phonemizer.backend import EspeakBackend
+from phonemizer.separator import Separator
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-PHONEME_DIR = Path(__file__).resolve().parent
-for folder in (PROJECT_ROOT, PHONEME_DIR):
-    if str(folder) not in sys.path:
-        sys.path.insert(0, str(folder))
-
-import phonemize
 from helpers.melody import note_length_to_seconds, note_to_frequency
-from helpers.song import add_song_argument, load_song, output_directory
 
+PHONE_SEPARATOR = Separator(phone=" ", syllable="", word="")
 CONSONANT_SECONDS = 0.05
 VOWEL_MARKS = set("aeiouæɑɐɒɔɘəɚɛɜɝɞɨɪɯɵɶøʊʉʌʏɤœ")
-# A syllable-bearing consonant uses this mark, as in n̩.
 SYLLABIC_MARKS = ("̩", "̍")
-# ŋ is a legal English coda and never a legal onset.
 NON_ONSET = "ŋ"
 
 
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Assign each phoneme a score note and a duration. Writes no audio."
+def sung_words(notes: list[dict]) -> list[dict]:
+    """One row per sung word, keeping every syllable and note."""
+    words = []
+    for item in notes:
+        text = str(item["word"])
+        syllable = str(item["syllable"])
+        note = str(item["note"])
+        length = float(item["length"])
+        if words and words[-1]["text"] == text:
+            words[-1]["syllables"].append(syllable)
+            words[-1]["notes"].append(note)
+            words[-1]["lengths"].append(length)
+            continue
+        words.append(
+            {
+                "text": text,
+                "syllables": [syllable],
+                "notes": [note],
+                "lengths": [length],
+            }
+        )
+    return words
+
+
+def espeak_language(song: dict) -> str:
+    """Language code for espeak, from the score or the voice name."""
+    language = song["score"].get("language")
+    if isinstance(language, str) and language.strip():
+        return language.strip()
+    parts = song["voice"].split("-")
+    if len(parts) >= 2 and len(parts[0]) == 2 and len(parts[1]) == 2 and parts[1].isalpha():
+        return f"{parts[0].lower()}-{parts[1].lower()}"
+    return "en-us"
+
+
+def open_backend(language: str) -> tuple[EspeakBackend, str]:
+    candidates = [language]
+    short = language.split("-", 1)[0]
+    if short and short not in candidates:
+        candidates.append(short)
+    errors = []
+    for candidate in candidates:
+        try:
+            backend = EspeakBackend(
+                candidate,
+                preserve_punctuation=False,
+                with_stress=False,
+            )
+            return backend, candidate
+        except RuntimeError as error:
+            errors.append(f"{candidate}: {error}")
+    raise RuntimeError(
+        "espeak could not load a language for this song.\n" + "\n".join(errors)
     )
-    add_song_argument(parser)
-    parser.add_argument(
-        "--consonant-seconds",
-        type=float,
-        default=CONSONANT_SECONDS,
-        help="Duration of one consonant, in seconds. The vowel keeps the rest of the note.",
-    )
-    return parser.parse_args()
+
+
+def phonemes_for(backend: EspeakBackend, word: str) -> list[str]:
+    spoken = backend.phonemize([word], separator=PHONE_SEPARATOR, strip=True)[0]
+    return [phone for phone in spoken.split() if phone]
 
 
 def is_vowel(phone: str) -> bool:
@@ -185,8 +206,8 @@ def time_song(song: dict, backend, consonant_seconds: float) -> dict:
     bpm = float(song["score"]["bpm"])
     words = []
     cursor = 0.0
-    for word in phonemize.sung_words(song["score"]["notes"]):
-        phones = phonemize.phonemes_for(backend, word["text"])
+    for word in sung_words(song["score"]["notes"]):
+        phones = phonemes_for(backend, word["text"])
         if not phones:
             raise ValueError(f"espeak returned no phonemes for {word['text']!r}.")
         groups, method = vowel_groups(phones, len(word["syllables"]))
@@ -232,55 +253,3 @@ def time_song(song: dict, backend, consonant_seconds: float) -> dict:
             }
         )
     return {"bpm": bpm, "seconds": round(cursor, 6), "words": words}
-
-
-def render_table(words: list[dict]) -> None:
-    print(f"{'word':<12} {'syllable':<10} {'note':<6} {'sec':>6}  phonemes")
-    for word in words:
-        for index, syllable in enumerate(word["syllables"]):
-            pieces = [
-                f"{item['phoneme']}:{item['seconds']:.2f}"
-                for item in syllable["phonemes"]
-            ]
-            label = word["text"] if index == 0 else ""
-            flag = ""
-            if index == 0 and word["split"] != "vowels":
-                flag = f"  ({word['split']})"
-            print(
-                f"{label:<12} {syllable['syllable']:<10} {syllable['note']:<6} "
-                f"{syllable['seconds']:>6.2f}  {' '.join(pieces)}{flag}"
-            )
-
-
-def main() -> None:
-    args = parse_args()
-    if args.consonant_seconds <= 0:
-        raise SystemExit("--consonant-seconds must be greater than 0.")
-    song = load_song(args.song)
-    requested = phonemize.espeak_language(song)
-    backend, language = phonemize.open_backend(requested)
-    timed = time_song(song, backend, args.consonant_seconds)
-
-    print(f"Song: {song['name']}")
-    print(f"Language: {language}")
-    if language != requested:
-        print(f"Requested language {requested} was not available.")
-    print(f"Consonant duration: {args.consonant_seconds:.2f} s")
-    render_table(timed["words"])
-
-    report = {
-        "song": song["name"],
-        "language": language,
-        "bpm": timed["bpm"],
-        "consonant_seconds": args.consonant_seconds,
-        "seconds": timed["seconds"],
-        "words": timed["words"],
-    }
-    path = output_directory(song["name"]) / "phoneme_timing.json"
-    path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Duration: {timed['seconds']:.2f} s")
-    print(f"Saved timing: {path}")
-
-
-if __name__ == "__main__":
-    main()

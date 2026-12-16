@@ -51,5 +51,5 @@ Thumbs.db
 # Python logs
 *.log
 
-# Generated speech timings. The score itself lives in songs/.
-generated/*.words.json
+# Spoken word timings from the speech pipeline. The score lives in songs/.
+generated/**/02_01_words.json

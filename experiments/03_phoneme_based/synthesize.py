@@ -5,7 +5,7 @@ Vowels become a sine wave at the note frequency stored in the timing file.
 Consonants become a short burst of noise. The timing comes from
 assign_timing.py, so any song under songs/ can be rendered the same way.
 
-    python experiments/phoneme_based/synthesize.py --song hot_cross_buns
+    python experiments/03_phoneme_based/synthesize.py --song hot_cross_buns
 """
 
 import argparse
@@ -39,11 +39,11 @@ def parse_args() -> argparse.Namespace:
 
 
 def load_timing(name: str) -> dict:
-    path = output_directory(name) / "phoneme_timing.json"
+    path = output_directory(name) / "03_02_phoneme_timing.json"
     if not path.is_file():
         raise FileNotFoundError(
             f"Phoneme timing not found: {path}. "
-            "Run experiments/phoneme_based/assign_timing.py "
+            "Run experiments/03_phoneme_based/assign_timing.py "
             f"--song {name} first."
         )
     payload = json.loads(path.read_text(encoding="utf-8"))
@@ -104,7 +104,7 @@ def main() -> None:
     audio = render_song(timing, SAMPLE_RATE)
     save_soundfile(
         audio,
-        "phoneme",
+        "03_03_phoneme",
         SAMPLE_RATE,
         directory=output_directory(args.song),
     )

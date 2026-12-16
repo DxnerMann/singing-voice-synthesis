@@ -1,4 +1,4 @@
-"""Score helpers for the Twinkle, Twinkle test piece."""
+"""Score helpers shared by both synthesis methods."""
 
 import json
 import re

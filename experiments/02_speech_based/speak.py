@@ -4,7 +4,7 @@ Synthesize speech and save one timing entry per word.
 Pass the song folder. Lyrics and voice come from songs/<name>/. Audio and
 word timings are written to generated/<name>/.
 
-    python experiments/speech_based/speak.py --song twinkle_twinkle
+    python experiments/02_speech_based/speak.py --song twinkle_twinkle
 
 Offsets from the service are in 100-nanosecond ticks. Divide by 10_000_000
 to get seconds. The rhythm and pitch phases use this word list. It is not a
@@ -104,13 +104,13 @@ def main() -> None:
     print(f"Voice: {voice}")
 
     mp3_bytes, words = speak(text, voice)
-    save_soundfile(mp3_bytes, "speech", audio_format="mp3", directory=output_dir)
-    wav_path = save_soundfile(mp3_bytes, "speech", audio_format="wav", directory=output_dir)
+    save_soundfile(mp3_bytes, "02_01_speech", audio_format="mp3", directory=output_dir)
+    wav_path = save_soundfile(mp3_bytes, "02_01_speech", audio_format="wav", directory=output_dir)
 
     info = sf.info(str(wav_path))
     print(f"Sample rate: {info.samplerate} Hz")
     print(f"Duration: {info.duration:.2f} s")
-    words_path = wav_path.with_name("words.json")
+    words_path = wav_path.with_name("02_01_words.json")
     save_words(words_path, voice, wav_path, words, info.duration, info.samplerate)
 
     last_end = words[-1]["end"]

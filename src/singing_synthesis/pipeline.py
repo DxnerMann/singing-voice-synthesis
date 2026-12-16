@@ -32,10 +32,10 @@ def synthesize(song_name: str, octave: str | int | None = None) -> Path:
     print(f"Voice: {song['voice']}")
 
     mp3_bytes, words = speak(song["lyrics"], song["voice"])
-    save_soundfile(mp3_bytes, "speech", audio_format="mp3", directory=directory)
-    speech_path = save_soundfile(mp3_bytes, "speech", audio_format="wav", directory=directory)
+    save_soundfile(mp3_bytes, "02_01_speech", audio_format="mp3", directory=directory)
+    speech_path = save_soundfile(mp3_bytes, "02_01_speech", audio_format="wav", directory=directory)
     info = sf.info(str(speech_path))
-    _save_words(directory / "words.json", song["voice"], speech_path, words, info.duration, info.samplerate)
+    _save_words(directory / "02_01_words.json", song["voice"], speech_path, words, info.duration, info.samplerate)
 
     audio, sample_rate = sf.read(str(speech_path), dtype="float32", always_2d=False)
     if getattr(audio, "ndim", 1) != 1:
@@ -59,7 +59,7 @@ def synthesize(song_name: str, octave: str | int | None = None) -> Path:
         flatten_pitch=True,
         pitch_shift_semitones=float(shift),
     )
-    sung_path = save_soundfile(rendered, "sung", sample_rate, directory=directory)
+    sung_path = save_soundfile(rendered, "02_03_sung", sample_rate, directory=directory)
     _write_report(sung_path, song, speech_path, sample_rate, spoken_hz, shift, rendered, segments)
     return sung_path
 

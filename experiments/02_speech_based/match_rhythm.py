@@ -5,7 +5,7 @@ The pitch stays the pitch of the TTS recording. This phase only answers
 "how long is this word in the song?" Consonants at the edges keep roughly
 their spoken length. The vowel takes the rest of the note.
 
-    python experiments/speech_based/match_rhythm.py --song twinkle_twinkle
+    python experiments/02_speech_based/match_rhythm.py --song twinkle_twinkle
 """
 
 import argparse
@@ -54,7 +54,7 @@ def main() -> None:
 
     rendered, segments = render_song(audio, sample_rate, pairs, flatten_pitch=False)
     wav_path = save_soundfile(
-        rendered, "rhythm", sample_rate, directory=output_directory(song["name"])
+        rendered, "02_02_rhythm", sample_rate, directory=output_directory(song["name"])
     )
     report = {
         "song": song["name"],

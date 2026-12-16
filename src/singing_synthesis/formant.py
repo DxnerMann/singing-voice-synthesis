@@ -1,37 +1,14 @@
+"""Formant resonators and a glottal source for the phoneme pipeline.
+
+Vowels are a buzz at the note frequency, filtered by three formants.
+This module has no song loading and writes no files.
 """
-Shape each vowel with formants so it has a color, not only a pitch.
-
-The timing still comes from assign_timing.py. A vowel is no longer a sine.
-It is a buzz at the note frequency, passed through three resonators at the
-vowel's formant frequencies. A diphthong glides from one set of formants to
-the next. Consonants stay short noise.
-
-Frequencies are average adult male values, in the Peterson and Barney range.
-Any IPA vowel espeak is likely to emit has an entry. An unknown vowel falls
-back to schwa.
-
-    python experiments/phoneme_based/formants.py --song hot_cross_buns
-"""
-
-import argparse
-import sys
-from pathlib import Path
 
 import numpy as np
-import sounddevice as sd
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-PHONEME_DIR = Path(__file__).resolve().parent
-for folder in (PROJECT_ROOT, PHONEME_DIR):
-    if str(folder) not in sys.path:
-        sys.path.insert(0, str(folder))
-
-import synthesize
-from helpers.save_soundfile import save_soundfile
-from helpers.song import add_song_argument, output_directory
-
-SAMPLE_RATE = synthesize.SAMPLE_RATE
-VOWEL_AMPLITUDE = synthesize.VOWEL_AMPLITUDE
+SAMPLE_RATE = 44100
+VOWEL_AMPLITUDE = 0.35
+CONSONANT_AMPLITUDE = 0.12
 BANDWIDTHS = (90.0, 110.0, 170.0)
 VOWEL_FADE_SECONDS = 0.01
 # Length marks, stress, and other modifiers that do not change the vowel target.
@@ -80,15 +57,6 @@ DIPHTHONGS = {
     "əʊ": ((500.0, 1400.0, 2500.0), (300.0, 870.0, 2240.0)),
     "ɔɪ": ((570.0, 840.0, 2410.0), (390.0, 1990.0, 2550.0)),
 }
-
-
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Synthesize vowels with formants and consonants as noise."
-    )
-    add_song_argument(parser)
-    parser.add_argument("--no-play", action="store_true")
-    return parser.parse_args()
 
 
 def vowel_targets(phone: str) -> tuple[tuple[float, float, float], tuple[float, float, float], bool]:
@@ -240,8 +208,8 @@ def render_consonant(seconds: float, sample_rate: int, noise) -> np.ndarray:
     count = int(round(seconds * sample_rate))
     if count <= 0:
         return np.zeros(0, dtype=np.float64)
-    burst = noise.uniform(-1.0, 1.0, count) * synthesize.CONSONANT_AMPLITUDE
-    return synthesize.fade(burst, sample_rate)
+    burst = noise.uniform(-1.0, 1.0, count) * CONSONANT_AMPLITUDE
+    return fade(burst, sample_rate, 0.005)
 
 
 def _formant_label(start, end) -> str:
@@ -280,26 +248,3 @@ def phone_symbol(syllable: dict) -> str:
     vowels = [item["phoneme"] for item in syllable["phonemes"] if item["kind"] == "vowel"]
     return " ".join(vowels) if vowels else "-"
 
-
-def main() -> None:
-    args = parse_args()
-    timing = synthesize.load_timing(args.song)
-    print(f"Song: {timing.get('song', args.song)}")
-    print(f"{'word':<12} {'vowel':<6} {'note':<6} frequency  formants")
-    audio = render_song(timing, SAMPLE_RATE)
-    save_soundfile(
-        audio,
-        "formant",
-        SAMPLE_RATE,
-        directory=output_directory(args.song),
-    )
-    if args.no_play:
-        return
-    print("Playing formant melody...")
-    sd.play(audio, SAMPLE_RATE)
-    sd.wait()
-    print("Done.")
-
-
-if __name__ == "__main__":
-    main()

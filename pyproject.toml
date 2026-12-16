@@ -7,6 +7,14 @@ name = "singing-synthesis"
 version = "0.1.0"
 description = "Singing voice synthesis from a lyric and a score."
 requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "soundfile",
+    "edge-tts",
+    "pyworld",
+    "phonemizer",
+    "setuptools>=80.9.0,<81",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
